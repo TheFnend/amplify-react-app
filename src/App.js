@@ -1,10 +1,10 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Amplify } from 'aws-amplify';
-import { Authenticator } from '@aws-amplify/ui-react';
 import '@aws-amplify/ui-react/styles.css';
 
 import outputs from './amplify_outputs.json';
 import './App.css';
+import AuthWrapper from './components/AuthWrapper';
 
 import {
   batchDeleteOrders,
@@ -283,8 +283,8 @@ function DashboardShell({ signOut, user }) {
 
 export default function App() {
   return (
-    <Authenticator>
+    <AuthWrapper>
       {({ signOut, user }) => <DashboardShell signOut={signOut} user={user} />}
-    </Authenticator>
+    </AuthWrapper>
   );
 }
